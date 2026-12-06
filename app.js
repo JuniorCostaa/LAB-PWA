@@ -14,6 +14,9 @@ function registrar(mensagem) {
         `[${new Date().toLocaleTimeString("pt-BR")}] ${mensagem}`;
 
     log.prepend(item);
+
+    const previa = $("logPreview");
+    if (previa) previa.textContent = item.textContent;
 }
 
 // 1. VERIFICAR CONEXÃO
@@ -280,8 +283,8 @@ $("testNotification").addEventListener("click", async () => {
 
         await registration.showNotification("PWA Lab", {
             body: "Sua notificação está funcionando!",
-            icon: "./icons/icon.svg",
-            badge: "./icons/icon.svg",
+            icon: "./icon.svg",
+            badge: "./icon.svg",
             tag: identificador
         });
 
@@ -473,7 +476,65 @@ $("clearLog").addEventListener("click", () => {
     registrar("Histórico reiniciado.");
 });
 
-// 10. INICIALIZAÇÃO
+// 10. INTERFACE (painel de ações, seções recolhíveis)
+
+const sheet = $("sheet");
+let tileAtivo = null;
+let observador = null;
+
+function abrirPainel(tile) {
+    tileAtivo = tile;
+    const idPainel = tile.dataset.panel;
+
+    document.querySelectorAll(".panel").forEach(p => {
+        p.hidden = p.id !== idPainel;
+    });
+
+    $("sheetTitle").textContent = tile.dataset.title;
+    $("sheetIcon").replaceChildren(tile.querySelector(".ico").cloneNode(true));
+
+    const origem = tile.querySelector("p");
+    const copiar = () => { $("sheetStatus").textContent = origem.textContent; };
+    copiar();
+
+    observador?.disconnect();
+    observador = new MutationObserver(copiar);
+    observador.observe(origem, { childList: true, characterData: true, subtree: true });
+
+    sheet.hidden = false;
+    sheet.querySelector(".sheet-close").focus();
+}
+
+function fecharPainel() {
+    sheet.hidden = true;
+    observador?.disconnect();
+    tileAtivo?.focus();
+}
+
+document.querySelectorAll(".tile").forEach(tile =>
+    tile.addEventListener("click", () => abrirPainel(tile))
+);
+
+sheet.querySelectorAll("[data-close]").forEach(el =>
+    el.addEventListener("click", fecharPainel)
+);
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !sheet.hidden) fecharPainel();
+});
+
+function alternar(botao, alvo) {
+    botao.addEventListener("click", () => {
+        const abrir = alvo.hidden;
+        alvo.hidden = !abrir;
+        botao.setAttribute("aria-expanded", String(abrir));
+    });
+}
+
+alternar($("toggleMore"), $("moreGrid"));
+alternar($("toggleLog"), $("logBody"));
+
+// 11. INICIALIZAÇÃO
 
 async function iniciar() {
     verificarConexao();
