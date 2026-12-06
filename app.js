@@ -108,6 +108,7 @@ $("checkConnection").addEventListener("click", async () => {
 
 let registroSW = null;
 
+
 async function verificarSW() {
     if (!("serviceWorker" in navigator)) {
         $("swStatus").textContent = "Não suportado";
@@ -115,7 +116,13 @@ async function verificarSW() {
     }
 
     try {
-        registroSW = await navigator.serviceWorker.getRegistration();
+        const registros = await navigator.serviceWorker.getRegistrations();
+
+        const escopoApp = new URL("./", window.location.href).href;
+
+        registroSW = registros.find(registro =>
+            registro.scope === escopoApp
+        ) || null;
 
         $("swStatus").textContent = registroSW
             ? "Service Worker registrado"
@@ -126,6 +133,7 @@ async function verificarSW() {
         registrar("Erro no Service Worker: " + erro.message);
     }
 }
+
 
 async function registrarSW() {
     if (!("serviceWorker" in navigator)) {
