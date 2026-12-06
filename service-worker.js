@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "pwa-lab-v3";
+const CACHE_NAME = "pwa-lab-v4";
 
 const ARQUIVOS = [
     "./",
@@ -7,8 +7,11 @@ const ARQUIVOS = [
     "./style.css",
     "./app.js",
     "./manifest.json",
-    "./icons/icon.svg"
+    "./icons/icon.svg",
+    "./icons/icon-192.png",
+    "./icons/icon-512.png"
 ];
+
 
 // INSTALAÇÃO
 self.addEventListener("install", (evento) => {
