@@ -109,7 +109,7 @@ self.addEventListener("message", (evento) => {
                 evento.data.title,
                 {
                     body: evento.data.body,
-                    icon: "./icons/icon.svg",
+                    icon: "./icon.svg",
                     tag: evento.data.tag || "push-simulado-" + Date.now()
                 }
             )
@@ -144,7 +144,7 @@ self.addEventListener("push", (evento) => {
             dados.title || "PWA Lab",
             {
                 body: dados.body || "Nova mensagem recebida.",
-                icon: "./icons/icon.svg",
+                icon: "./icon.svg",
                 data: {
                     url: "./"
                 }
