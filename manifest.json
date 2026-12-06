@@ -1,0 +1,25 @@
+
+{
+    "id": "./",
+    "name": "PWA Lab - Laboratório PWA",
+    "short_name": "PWA Lab",
+    "description": "Laboratório para testar funcionalidades de Progressive Web Apps.",
+
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+
+    "orientation": "portrait",
+
+    "background_color": "#101827",
+    "theme_color": "#101827",
+
+    "icons": [
+        {
+            "src": "icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}

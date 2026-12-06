@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101827">
+
+    <title>PWA Lab - Laboratório PWA</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon.svg">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>🧪 PWA Lab</h1>
+        <p>Laboratório de Progressive Web Apps</p>
+    </div>
+
+    <span id="connectionBadge" class="badge">
+        Verificando...
+    </span>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Painel de testes</h2>
+        <p>
+            Explore e teste os principais recursos
+            de uma Progressive Web App.
+        </p>
+    </section>
+
+    <!-- STATUS GERAL -->
+
+    <section class="grid">
+
+        <article class="card">
+            <span class="card-icon">🌐</span>
+            <h3>Conexão</h3>
+            <p id="connectionStatus">Verificando...</p>
+            <button id="checkConnection">Verificar conexão</button>
+        </article>
+
+        <article class="card">
+            <span class="card-icon">⚙️</span>
+            <h3>Service Worker</h3>
+            <p id="swStatus">Verificando...</p>
+            <button id="checkSW">Verificar registro</button>
+            <button id="updateSW" class="secondary">Buscar atualização</button>
+        </article>
+
+        <article class="card">
+            <span class="card-icon">📦</span>
+            <h3>Cache Storage</h3>
+            <p id="cacheStatus">Consultando...</p>
+            <button id="checkCache">Verificar cache</button>
+            <button id="clearCache" class="danger">Limpar cache</button>
+        </article>
+
+        <article class="card">
+            <span class="card-icon">🔔</span>
+            <h3>Notificações</h3>
+            <p id="notificationStatus">Verificando...</p>
+            <button id="requestPermission">Solicitar permissão</button>
+            <button id="testNotification" class="secondary">
+                Testar notificação
+            </button>
+            <button id="simulatePush" class="secondary">
+                Simular Push
+            </button>
+        </article>
+
+        <article class="card">
+            <span class="card-icon">📲</span>
+            <h3>Instalação</h3>
+            <p id="installStatus">Verificando...</p>
+            <button id="installButton">Instalar PWA</button>
+        </article>
+
+        <article class="card">
+            <span class="card-icon">📍</span>
+            <h3>Geolocalização</h3>
+            <p id="locationStatus">Aguardando teste...</p>
+            <button id="getLocation">Testar GPS</button>
+        </article>
+
+        <article class="card">
+            <span class="card-icon">💾</span>
+            <h3>Armazenamento local</h3>
+            <p id="storageStatus">LocalStorage disponível</p>
+            <button id="saveData">Salvar informação</button>
+            <button id="readData" class="secondary">Ler informação</button>
+        </article>
+
+        <article class="card">
+            <span class="card-icon">📡</span>
+            <h3>Suporte do navegador</h3>
+            <p id="supportStatus">Verificando APIs...</p>
+            <button id="checkSupport">Verificar recursos</button>
+        </article>
+
+    </section>
+
+    <!-- TESTE OFFLINE -->
+
+    <section class="card offline-card">
+        <h2>🛜 Teste de funcionamento offline</h2>
+
+        <p>
+            Desconecte sua internet e atualize esta página.
+            O Service Worker deverá entregar os arquivos
+            armazenados no cache.
+        </p>
+
+        <p id="offlineResult">
+            Aguardando teste...
+        </p>
+
+        <button id="reloadPage">
+            Recarregar aplicação
+        </button>
+    </section>
+
+    <!-- LOG -->
+
+    <section class="card log-card">
+
+        <div class="log-header">
+            <h2>📋 Histórico de atividades</h2>
+
+            <button id="clearLog" class="danger">
+                Limpar histórico
+            </button>
+        </div>
+
+        <div id="activityLog">
+            <p>Aplicação iniciada.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>PWA Lab | Projeto de estudos em Engenharia de Software</p>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
