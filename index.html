@@ -1,159 +1,153 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#101827">
-
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="description" content="Laboratório de testes de Progressive Web Apps.">
     <title>PWA Lab - Laboratório PWA</title>
-
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="icons/icon.svg">
-
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
 <header class="header">
-    <div>
-        <h1>🧪 PWA Lab</h1>
-        <p>Laboratório de Progressive Web Apps</p>
+    <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🧪</span>
+        <div>
+            <h1>PWA Lab</h1>
+            <p>Laboratório de Progressive Web Apps</p>
+        </div>
     </div>
-
-    <span id="connectionBadge" class="badge">
-        Verificando...
-    </span>
+    <span id="connectionBadge" class="badge">Verificando...</span>
 </header>
 
 <main class="container">
-
     <section class="welcome">
-        <h2>Painel de testes</h2>
-        <p>
-            Explore e teste os principais recursos
-            de uma Progressive Web App.
-        </p>
-    </section>
-
-    <!-- STATUS GERAL -->
-
-    <section class="grid">
-
-        <article class="card">
-            <span class="card-icon">🌐</span>
-            <h3>Conexão</h3>
-            <p id="connectionStatus">Verificando...</p>
-            <button id="checkConnection">Verificar conexão</button>
-        </article>
-
-        <article class="card">
-            <span class="card-icon">⚙️</span>
-            <h3>Service Worker</h3>
-            <p id="swStatus">Verificando...</p>
-            <button id="checkSW">Verificar registro</button>
-            <button id="updateSW" class="secondary">Buscar atualização</button>
-        </article>
-
-        <article class="card">
-            <span class="card-icon">📦</span>
-            <h3>Cache Storage</h3>
-            <p id="cacheStatus">Consultando...</p>
-            <button id="checkCache">Verificar cache</button>
-            <button id="clearCache" class="danger">Limpar cache</button>
-        </article>
-
-        <article class="card">
-            <span class="card-icon">🔔</span>
-            <h3>Notificações</h3>
-            <p id="notificationStatus">Verificando...</p>
-            <button id="requestPermission">Solicitar permissão</button>
-            <button id="testNotification" class="secondary">
-                Testar notificação
-            </button>
-            <button id="simulatePush" class="secondary">
-                Simular Push
-            </button>
-        </article>
-
-        <article class="card">
-            <span class="card-icon">📲</span>
-            <h3>Instalação</h3>
-            <p id="installStatus">Verificando...</p>
-            <button id="installButton">Instalar PWA</button>
-        </article>
-
-        <article class="card">
-            <span class="card-icon">📍</span>
-            <h3>Geolocalização</h3>
-            <p id="locationStatus">Aguardando teste...</p>
-            <button id="getLocation">Testar GPS</button>
-        </article>
-
-        <article class="card">
-            <span class="card-icon">💾</span>
-            <h3>Armazenamento local</h3>
-            <p id="storageStatus">LocalStorage disponível</p>
-            <button id="saveData">Salvar informação</button>
-            <button id="readData" class="secondary">Ler informação</button>
-        </article>
-
-        <article class="card">
-            <span class="card-icon">📡</span>
-            <h3>Suporte do navegador</h3>
-            <p id="supportStatus">Verificando APIs...</p>
-            <button id="checkSupport">Verificar recursos</button>
-        </article>
-
-    </section>
-
-    <!-- TESTE OFFLINE -->
-
-    <section class="card offline-card">
-        <h2>🛜 Teste de funcionamento offline</h2>
-
-        <p>
-            Desconecte sua internet e atualize esta página.
-            O Service Worker deverá entregar os arquivos
-            armazenados no cache.
-        </p>
-
-        <p id="offlineResult">
-            Aguardando teste...
-        </p>
-
-        <button id="reloadPage">
-            Recarregar aplicação
-        </button>
-    </section>
-
-    <!-- LOG -->
-
-    <section class="card log-card">
-
-        <div class="log-header">
-            <h2>📋 Histórico de atividades</h2>
-
-            <button id="clearLog" class="danger">
-                Limpar histórico
-            </button>
+        <div class="welcome-mark" aria-hidden="true">✦</div>
+        <div>
+            <p class="eyebrow">AMBIENTE DE TESTES</p>
+            <h2>Painel de ferramentas</h2>
+            <p>Explore os principais recursos de uma Progressive Web App.</p>
         </div>
-
-        <div id="activityLog">
-            <p>Aplicação iniciada.</p>
-        </div>
-
     </section>
 
+    <section class="section-heading">
+        <h2>Ferramentas principais</h2>
+        <span>6 recursos</span>
+    </section>
+
+    <section class="grid" aria-label="Ferramentas principais">
+        <details class="tool-card">
+            <summary>
+                <span class="tool-icon">◎</span>
+                <span class="tool-copy"><strong>Conexão</strong><small id="connectionStatus">Verificando...</small></span>
+                <span class="chevron">›</span>
+            </summary>
+            <div class="tool-actions"><button id="checkConnection">Verificar conexão</button></div>
+        </details>
+
+        <details class="tool-card">
+            <summary>
+                <span class="tool-icon">⚙</span>
+                <span class="tool-copy"><strong>Service Worker</strong><small id="swStatus">Verificando...</small></span>
+                <span class="chevron">›</span>
+            </summary>
+            <div class="tool-actions">
+                <button id="checkSW">Verificar registro</button>
+                <button id="updateSW" class="secondary">Buscar atualização</button>
+            </div>
+        </details>
+
+        <details class="tool-card">
+            <summary>
+                <span class="tool-icon">⬡</span>
+                <span class="tool-copy"><strong>Cache Storage</strong><small id="cacheStatus">Consultando...</small></span>
+                <span class="chevron">›</span>
+            </summary>
+            <div class="tool-actions">
+                <button id="checkCache">Verificar cache</button>
+                <button id="clearCache" class="danger">Limpar cache</button>
+            </div>
+        </details>
+
+        <details class="tool-card">
+            <summary>
+                <span class="tool-icon">♧</span>
+                <span class="tool-copy"><strong>Notificações</strong><small id="notificationStatus">Verificando...</small></span>
+                <span class="chevron">›</span>
+            </summary>
+            <div class="tool-actions">
+                <button id="requestPermission">Solicitar permissão</button>
+                <button id="testNotification" class="secondary">Testar notificação</button>
+                <button id="simulatePush" class="secondary">Simular Push</button>
+            </div>
+        </details>
+
+        <details class="tool-card">
+            <summary>
+                <span class="tool-icon">⇩</span>
+                <span class="tool-copy"><strong>Instalação</strong><small id="installStatus">Verificando...</small></span>
+                <span class="chevron">›</span>
+            </summary>
+            <div class="tool-actions"><button id="installButton">Instalar PWA</button></div>
+        </details>
+
+        <details class="tool-card">
+            <summary>
+                <span class="tool-icon">⌖</span>
+                <span class="tool-copy"><strong>Geolocalização</strong><small id="locationStatus">Aguardando teste...</small></span>
+                <span class="chevron">›</span>
+            </summary>
+            <div class="tool-actions"><button id="getLocation">Testar GPS</button></div>
+        </details>
+    </section>
+
+    <details class="more-tools">
+        <summary><span class="more-plus">＋</span><span>Mais ferramentas</span><span class="chevron">⌄</span></summary>
+        <div class="more-content">
+            <details class="tool-card compact-tool">
+                <summary>
+                    <span class="tool-icon">▣</span>
+                    <span class="tool-copy"><strong>Armazenamento local</strong><small id="storageStatus">LocalStorage disponível</small></span>
+                    <span class="chevron">›</span>
+                </summary>
+                <div class="tool-actions">
+                    <button id="saveData">Salvar informação</button>
+                    <button id="readData" class="secondary">Ler informação</button>
+                </div>
+            </details>
+            <details class="tool-card compact-tool">
+                <summary>
+                    <span class="tool-icon">⌘</span>
+                    <span class="tool-copy"><strong>Suporte do navegador</strong><small id="supportStatus">Verificando APIs...</small></span>
+                    <span class="chevron">›</span>
+                </summary>
+                <div class="tool-actions"><button id="checkSupport">Verificar recursos</button></div>
+            </details>
+            <section class="tool-card offline-card">
+                <div class="offline-title"><span class="tool-icon">◉</span><h3>Teste offline</h3></div>
+                <p>Desconecte sua internet e atualize esta página. O Service Worker deverá entregar os arquivos armazenados no cache.</p>
+                <p id="offlineResult" class="inline-status">Aguardando teste...</p>
+                <button id="reloadPage">Recarregar aplicação</button>
+            </section>
+        </div>
+    </details>
+
+    <details class="log-card">
+        <summary class="log-summary">
+            <span class="log-icon">◷</span>
+            <span class="log-copy"><strong>Histórico de atividades</strong><small>Consulte as ações realizadas</small></span>
+            <span class="chevron">⌄</span>
+        </summary>
+        <div class="log-content">
+            <button id="clearLog" class="danger">Limpar histórico</button>
+            <div id="activityLog"><p>Aplicação iniciada.</p></div>
+        </div>
+    </details>
 </main>
 
-<footer>
-    <p>PWA Lab | Projeto de estudos em Engenharia de Software</p>
-</footer>
-
+<footer><p>PWA Lab <span>•</span> Projeto de estudos em Engenharia de Software</p></footer>
 <script src="app.js"></script>
-
 </body>
 </html>

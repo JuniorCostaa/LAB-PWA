@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "pwa-lab-v4";
+const CACHE_NAME = "pwa-lab-v5";
 
 const ARQUIVOS = [
     "./",
